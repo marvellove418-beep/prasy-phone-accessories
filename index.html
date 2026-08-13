@@ -1,1 +1,542 @@
-Prasy Phone Accessories
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prasy Phone Accessories</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #00c853;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #111, #333);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #00e676;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #ddd;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 25px;
+      background: #00c853;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 35px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      height: 190px;
+      background: #e9e9e9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .product p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      color: #00a844;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .order-button {
+      display: block;
+      text-align: center;
+      background: #00c853;
+      color: white;
+      padding: 12px;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    .order-button:hover {
+      background: #009624;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: white;
+      padding: 25px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .about {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .contact {
+      background: #111;
+      color: white;
+      text-align: center;
+      border-radius: 12px;
+      padding: 45px 20px;
+    }
+
+    .contact p {
+      margin: 12px 0;
+      color: #ddd;
+    }
+
+    .whatsapp {
+      display: inline-block;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 14px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    footer {
+      background: #080808;
+      color: #aaa;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 30px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .nav a {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero {
+        padding: 55px 18px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">
+        Prasy <span>Accessories</span>
+      </div>
+
+      <div>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero" id="home">
+    <h1>Prasy <span>Phone Accessories</span></h1>
+
+    <p>
+      Quality and affordable phone accessories in Nigeria.
+      Get reliable chargers, earbuds, cases, power banks and more
+      at affordable prices.
+    </p>
+
+    <a class="hero-button" href="#products">
+      Shop Now
+    </a>
+  </div>
+
+  <section id="products">
+
+    <h2 class="section-title">
+      Our Products
+    </h2>
+
+    <div class="products">
+
+      <div class="product">
+        <div class="product-image">🔌</div>
+
+        <div class="product-info">
+          <h3>Fast Charger</h3>
+
+          <p>
+            Fast and reliable phone charger suitable
+            for everyday use.
+          </p>
+
+          <div class="price">₦5,000</div>
+
+          <a
+            class="order-button"
+            href="https://wa.me/2347079047887?text=Hello%20Prasy%20Accessories,%20I%20want%20to%20order%20a%20Fast%20Charger."
+            target="_blank">
+            Order Now
+          </a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-image">🎧</div>
+
+        <div class="product-info">
+          <h3>Wireless Earbuds</h3>
+
+          <p>
+            Enjoy clear sound and convenient wireless
+            listening wherever you go.
+          </p>
+
+          <div class="price">₦8,500</div>
+
+          <a
+            class="order-button"
+            href="https://wa.me/2347079047887?text=Hello%20Prasy%20Accessories,%20I%20want%20to%20order%20Wireless%20Earbuds."
+            target="_blank">
+            Order Now
+          </a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-image">🔋</div>
+
+        <div class="product-info">
+          <h3>Power Bank</h3>
+
+          <p>
+            Keep your phone charged while travelling,
+            working or moving around.
+          </p>
+
+          <div class="price">₦12,000</div>
+
+          <a
+            class="order-button"
+            href="https://wa.me/2347079047887?text=Hello%20Prasy%20Accessories,%20I%20want%20to%20order%20a%20Power%20Bank."
+            target="_blank">
+            Order Now
+          </a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-image">📱</div>
+
+        <div class="product-info">
+          <h3>Phone Case</h3>
+
+          <p>
+            Stylish and protective phone cases for
+            different phone models.
+          </p>
+
+          <div class="price">₦4,000</div>
+
+          <a
+            class="order-button"
+            href="https://wa.me/2347079047887?text=Hello%20Prasy%20Accessories,%20I%20want%20to%20order%20a%20Phone%20Case."
+            target="_blank">
+            Order Now
+          </a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-image">🎵</div>
+
+        <div class="product-info">
+          <h3>Bluetooth Speaker</h3>
+
+          <p>
+            Portable speaker with powerful sound for
+            music and entertainment.
+          </p>
+
+          <div class="price">₦10,000</div>
+
+          <a
+            class="order-button"
+            href="https://wa.me/2347079047887?text=Hello%20Prasy%20Accessories,%20I%20want%20to%20order%20a%20Bluetooth%20Speaker."
+            target="_blank">
+            Order Now
+          </a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-image">⚡</div>
+
+        <div class="product-info">
+          <h3>USB Cable</h3>
+
+          <p>
+            Durable charging and data cable for your
+            everyday phone needs.
+          </p>
+
+          <div class="price">₦2,500</div>
+
+          <a
+            class="order-button"
+            href="https://wa.me/2347079047887?text=Hello%20Prasy%20Accessories,%20I%20want%20to%20order%20a%20USB%20Cable."
+            target="_blank">
+            Order Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+
+    <h2 class="section-title">
+      Why Choose Prasy?
+    </h2>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">💰</div>
+        <h3>Affordable Prices</h3>
+        <p>
+          Quality accessories at prices that won't
+          break your budget.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⭐</div>
+        <h3>Quality Products</h3>
+        <p>
+          We aim to provide reliable and quality
+          phone accessories.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>Easy Ordering</h3>
+        <p>
+          Order quickly through WhatsApp and get
+          information about delivery.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🤝</div>
+        <h3>Customer Service</h3>
+        <p>
+          We're available to answer questions and
+          help you choose the right product.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+
+    <h2 class="section-title">
+      About Us
+    </h2>
+
+    <div class="about">
+
+      <p>
+        <strong>Prasy Phone Accessories</strong> is a Nigerian
+        phone accessories store focused on providing quality,
+        stylish and affordable accessories for your devices.
+      </p>
+
+      <p>
+        From chargers and cables to earbuds, phone cases
+        and power banks, we're here to help you find what
+        you need.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="contact">
+
+    <div class="contact">
+
+      <h2>
+        Need an Accessory?
+      </h2>
+
+      <p>
+        Send us a message on WhatsApp to place your order
+        or ask about available products.
+      </p>
+
+      <a
+        class="whatsapp"
+        href="https://wa.me/2347079047887?text=Hello%20Prasy%20Phone%20Accessories,%20I%20want%20to%20make%20an%20order."
+        target="_blank">
+
+        💬 Chat on WhatsApp
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <p>
+      © 2026 <strong>Prasy Phone Accessories</strong>
+    </p>
+
+    <p>
+      Quality • Affordable • Reliable
+    </p>
+
+  </footer>
+
+</body>
+</html>
